@@ -1,0 +1,1185 @@
+  <!DOCTYPE html>
+  <html lang="en">
+  <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <title>Document</title>
+      <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+      <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+      <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+      <style>
+          * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+  }
+
+  body {
+    background-color: #f4f7f5; /* hoặc #ffffff */
+    margin: 0;
+  }
+
+  .container {
+      width: 96%;
+      margin: auto;
+  }
+
+  .noidung{
+              color: brown;
+          }
+          .img{
+              margin-left:100px;
+          }
+          .col-md-3{
+
+              margin-bottom: 40px;
+          }
+
+          .header {
+              height: 80px;
+              border: 1px solid #ddd;
+              display: flex;
+              align-items: center;
+          }
+
+          .logo {
+      width:500px;
+      height: 75px;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+  }
+
+          .hotline {
+              color: red;
+              font-weight: bold;
+              margin-left: 20px;
+          }
+          .menu {
+              margin-left: auto;
+              display: flex;
+              align-items: center;
+              gap: 25px;
+          }
+
+          .menu a {
+              text-decoration: none;
+              color: black;
+              font-size: 15px;
+          }
+
+          .search {
+              border-left: 1px solid #ddd;
+              padding-left: 15px;
+              color: gray;
+          }
+        .card a{
+      transition: 0.3s;
+  }
+
+      .card a:hover{
+      transform: scale(1.05);
+  }
+  .card-text{
+      color: brown;
+      font-weight: bold;}
+
+      .header {
+      height: 110px;
+      width: 100%;
+      background-color: #087e70;
+      display: flex;
+      align-items: center;
+      padding: 5px 25px;
+      overflow: visible;
+  }
+
+  .header .logo {
+      width: 250px;
+      height: 100px;
+      max-height: none;
+      object-fit: contain;
+      object-position: left center;
+      display: block;
+      flex-shrink: 0;
+      margin: 0;
+  }
+
+  .header .logo img {
+    max-height: 32px;
+    margin-right: 8px;
+  }
+
+  .header .logo h1 {
+    font-size: 30px;
+    margin: 0;
+    font-weight: 700;
+    color: var(--heading-color);
+  }
+
+  .header .logo h1 span {
+    color: var(--accent-color);
+  }
+
+  .scrolled .header {
+    box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+  }
+
+  /*--------------------------------------------------------------
+  # Navigation Menu
+  --------------------------------------------------------------*/
+  /* Navmenu - Desktop */
+  @media (min-width: 1200px) {
+    .navmenu {
+      padding: 0;
+      a {
+      text-decoration: none;
+  }
+    }
+
+    .navmenu ul {
+      margin: 0;
+      padding: 0;
+      display: flex;
+      list-style: none;
+      align-items: center;
+    }
+
+    .navmenu li {
+      position: relative;
+    }
+
+    .navmenu a,
+    .navmenu a:focus {
+      color: var(--nav-color);
+      padding: 18px 15px;
+      font-size: 16px;
+      font-family: var(--nav-font);
+      font-weight: 400;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .navmenu a i,
+    .navmenu a:focus i {
+      font-size: 12px;
+      line-height: 0;
+      margin-left: 5px;
+      transition: 0.3s;
+    }
+
+    .navmenu li:last-child a {
+      padding-right: 0;
+    }
+
+    .navmenu li:hover>a,
+    .navmenu .active,
+    .navmenu .active:focus {
+      color: var(--nav-hover-color);
+    }
+
+    .navmenu .dropdown ul {
+      margin: 0;
+      padding: 10px 0;
+      background: var(--nav-dropdown-background-color);
+      display: block;
+      position: absolute;
+      visibility: hidden;
+      left: 14px;
+      top: 130%;
+      opacity: 0;
+      transition: 0.3s;
+      border-radius: 4px;
+      z-index: 99;
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+      background-color:palevioletred
+    }
+
+    .navmenu .dropdown ul li {
+      min-width: 200px;
+    }
+
+    .navmenu .dropdown ul a {
+      padding: 10px 20px;
+      font-size: 15px;
+      text-transform: none;
+      color: var(--nav-dropdown-color);
+    }
+
+    .navmenu .dropdown ul a i {
+      font-size: 12px;
+    }
+
+    .navmenu .dropdown ul a:hover,
+    .navmenu .dropdown ul .active:hover,
+    .navmenu .dropdown ul li:hover>a {
+      color: var(--nav-dropdown-hover-color);
+    }
+
+    .navmenu .dropdown:hover>ul {
+      opacity: 1;
+      top: 100%;
+      visibility: visible;
+    }
+
+    .navmenu .dropdown .dropdown ul {
+      top: 0;
+      left: -90%;
+      visibility: hidden;
+    }
+
+    .navmenu .dropdown .dropdown:hover>ul {
+      opacity: 1;
+      top: 0;
+      left: -100%;
+      visibility: visible;
+    }
+  }
+
+  /* Navmenu - Mobile */
+  @media (max-width: 1199px) {
+    .mobile-nav-toggle {
+      color: var(--nav-color);
+      font-size: 28px;
+      line-height: 0;
+      margin-right: 10px;
+      cursor: pointer;
+      transition: color 0.3s;
+    }
+
+    .navmenu {
+      padding: 0;
+      z-index: 9997;
+    }
+
+    .navmenu ul {
+      display: none;
+      list-style: none;
+      position: absolute;
+      inset: 60px 20px 20px 20px;
+      padding: 10px 0;
+      margin: 0;
+      border-radius: 6px;
+      background-color: var(--nav-mobile-background-color);
+      overflow-y: auto;
+      transition: 0.3s;
+      z-index: 9998;
+      box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+    }
+
+    .navmenu a,
+    .navmenu a:focus {
+      color: var(--nav-dropdown-color);
+      padding: 10px 20px;
+      font-family: var(--nav-font);
+      font-size: 17px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      white-space: nowrap;
+      transition: 0.3s;
+    }
+
+    .navmenu a i,
+    .navmenu a:focus i {
+      font-size: 12px;
+      line-height: 0;
+      margin-left: 5px;
+      width: 30px;
+      height: 30px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      border-radius: 50%;
+      transition: 0.3s;
+      background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+    }
+
+    .navmenu a i:hover,
+    .navmenu a:focus i:hover {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+    }
+
+    .navmenu a:hover,
+    .navmenu .active,
+    .navmenu .active:focus {
+      color: var(--nav-dropdown-hover-color);
+    }
+
+    .navmenu .active i,
+    .navmenu .active:focus i {
+      background-color: var(--accent-color);
+      color: var(--contrast-color);
+      transform: rotate(180deg);
+    }
+
+    .navmenu .dropdown ul {
+      position: static;
+      display: none;
+      z-index: 99;
+      padding: 10px 0;
+      margin: 10px 20px;
+      background-color: var(--nav-dropdown-background-color);
+      border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+      box-shadow: none;
+      transition: all 0.5s ease-in-out;
+    }
+
+    .navmenu .dropdown ul ul {
+      background-color: rgba(62, 131, 199, 0.603);
+    }
+
+    .navmenu .dropdown>.dropdown-active {
+      display: block;
+      background-color: rgba(33, 37, 41, 0.03);
+    }
+
+    .mobile-nav-active {
+      overflow: hidden;
+    }
+
+    .mobile-nav-active .mobile-nav-toggle {
+      color: #fff;
+      position: absolute;
+      font-size: 32px;
+      top: 15px;
+      right: 15px;
+      margin-right: 0;
+      z-index: 9999;
+    }
+
+    .mobile-nav-active .navmenu {
+      position: fixed;
+      overflow: hidden;
+      inset: 0;
+      background: rgba(33, 37, 41, 0.8);
+      transition: 0.3s;
+    }
+
+    .mobile-nav-active .navmenu>ul {
+      display: block;
+    }
+  }
+
+  /* Header phủ toàn màn hình */
+
+  #header {
+      width: 100%;
+      background-color: #075985;
+      
+  }
+  #navmenu a {
+      text-decoration: none;
+      color: #ffffff;
+      font-size: 20px;
+  }
+
+  #navmenu {
+      width: 100%;
+      
+  }
+
+  #navmenu > ul {
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      gap: 100px;
+      width: 100%;
+      margin: 0;
+      padding: 20px 0;
+      list-style: none;
+      
+  }
+
+  #navmenu > ul > li {
+      position: relative;
+      
+  }
+
+  #navmenu a {
+      text-decoration: none;
+      color: #ffffff;
+      font-family: Arial, Helvetica, sans-serif;
+  }
+  /* SEARCH-BOX */
+
+
+  .search-box form {
+      display: flex;
+      align-items: center;
+      width: 560px;
+      height: 42px;
+      background-color: white;
+      border: 2px solid #087e70;
+      border-radius: 30px;
+      overflow: hidden;
+  }
+
+  .search-box input {
+      flex: 1;
+      width: 100%;
+      height: 100%;
+      border: none;
+      outline: none;
+      padding: 0 15px;
+      font-size: 14px;
+  }
+
+  .search-box button {
+      height: 100%;
+      padding: 0 18px;
+      border: none;
+      background-color: #F5AA42;
+      color: white;
+      font-weight: bold;
+      cursor: pointer;
+      transition: 0.3s;
+  }
+
+  .search-box button:hover {
+      background-color: #f5aa42;
+      color: #073d35;
+  }
+  /* SEARCH-BOX */
+
+  /* footer */
+  .footer {
+    background-color: #0B3D2E;
+    color: #e5e7eb;
+    border-top: 4px solid #D4AF37;
+    padding: 32px 16px;
+    font-family: Arial, sans-serif;
+  }
+
+  .footer-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    font-size: 14px;
+  }
+
+  .footer-brand .logo {
+    font-size: 20px;
+    font-weight: bold;
+    color: #ffffff;
+    margin: 0;
+  }
+
+  .footer-brand .logo span {
+    color: #D4AF37;
+  }
+
+  .footer-brand .copyright {
+    font-size: 12px;
+    color: #9ca3af;
+    margin: 4px 0 0;
+  }
+
+  .footer-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px;
+  }
+
+  .footer-links a {
+    color: #e5e7eb;
+    text-decoration: none;
+    transition: color 0.2s;
+  }
+
+  .footer-links a:hover {
+    color: #D4AF37;
+  }
+
+  .footer-contact {
+    font-size: 12px;
+    text-align: right;
+    line-height: 1.6;
+  }
+
+  .footer-contact p {
+    margin: 0;
+  }
+
+  .footer-contact strong {
+    color: #D4AF37;
+  }
+  /* /footer */
+
+
+      </style>
+  </head>
+  <body>
+      
+
+      <div class="container-fluid header">
+          
+          <!-- LOGO -->
+        <a href="index.html"> <img src="logosaigon.png" class="logo" alt="AOBONGDA.NET"></a>
+          <!-- THANH TÌM KIẾM -->
+  <div class="search-box">
+      <form action="#" method="get">
+          <input type="text" name="keyword"
+              placeholder="Nhập từ khóa tìm kiếm...">
+
+          <button type="submit">
+              <i class="bi bi-search"></i>
+              Tìm kiếm
+          </button>
+      </form>
+  </div>
+          <!-- HOTLINE -->
+        
+          <!-- MENU -->
+          <div class="menu">
+              <a href="#">Đăng nhập</a>
+              <a href="#">Đăng ký</a>
+          </div>
+
+          
+      </div>
+      <!-- HEADER -->
+      <header id="header" class="header sticky-top">
+    
+      <div class="container-fluid">
+        
+          <nav id="navmenu" class="navmenu">
+              <ul>
+                <li><a href="longan.html" class="active">LONG AN</a></li>
+                  <li><a href="vungtau.html"> BÀ RỊA - VŨNG TÀU</a></li>
+                  <li><a href="binhduong.html">BÌNH DƯƠNG</a></li>
+                  <li><a href="binhduong.html">BẾN TRE</a></li>
+                  <li><a href="cantho.html">CẦN THƠ</a></li>
+                  
+                  </li>
+                  
+              </ul>
+              <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+          </nav>
+      </div>
+  </header>
+          <!-- /HEADER -->
+
+
+        <!-- CONTAINER -->
+        
+        <div class="container booking-container my-4">
+          <style>
+            .booking-container {
+              width: 96%;
+              max-width: 1220px;
+              margin: auto;
+              font-family: Arial, sans-serif;
+            }
+        
+            .booking-header {
+              background: linear-gradient(135deg, #087e70, #0B3D2E);
+              color: #ffffff;
+              border-bottom: 4px solid #D4AF37;
+              border-radius: 14px;
+              padding: 24px 28px;
+              margin-bottom: 24px;
+            }
+        
+            .booking-header h1 {
+              font-size: 28px;
+              font-weight: 700;
+              margin: 0 0 6px;
+              color: #ffffff;
+            }
+        
+            .booking-header p {
+              margin: 0;
+              color: #e5e7eb;
+              font-size: 14px;
+            }
+        
+            .province-pills {
+              display: flex;
+              flex-wrap: wrap;
+              gap: 10px;
+              margin-bottom: 22px;
+            }
+        
+            .province-pill {
+              border: 1.5px solid #087e70;
+              background: #ffffff;
+              color: #0B3D2E;
+              padding: 9px 16px;
+              border-radius: 999px;
+              font-size: 14px;
+              font-weight: 600;
+              cursor: pointer;
+              transition: 0.2s;
+            }
+        
+            .province-pill:hover,
+            .province-pill.active {
+              background: #0B3D2E;
+              color: #D4AF37;
+              border-color: #D4AF37;
+            }
+        
+            .booking-card,
+            .summary-card {
+              background: #ffffff;
+              border-radius: 14px;
+              padding: 24px;
+              box-shadow: 0 6px 20px rgba(0, 0, 0, 0.06);
+              border: 1px solid #e5e7eb;
+            }
+        
+            .slot-grid {
+              display: grid;
+              grid-template-columns: repeat(auto-fit, minmax(175px, 1fr));
+              gap: 12px;
+            }
+        
+            .slot-btn {
+              border: 1.5px solid #d1d5db;
+              background: #f9fafb;
+              border-radius: 10px;
+              padding: 12px;
+              text-align: left;
+              cursor: pointer;
+              transition: 0.2s;
+            }
+        
+            .slot-btn:hover {
+              border-color: #087e70;
+            }
+        
+            .slot-btn.active {
+              border-color: #0B3D2E;
+              background: #eef6f4;
+              box-shadow: 0 0 0 2px rgba(212, 175, 55, 0.35);
+            }
+        
+            .slot-time {
+              font-size: 16px;
+              font-weight: 700;
+              color: #0B3D2E;
+            }
+        
+            .slot-meta {
+              font-size: 12px;
+              color: #555;
+              margin-top: 3px;
+            }
+        
+            .stepper {
+              display: flex;
+              align-items: center;
+              border: 1px solid #ced4da;
+              border-radius: 8px;
+              overflow: hidden;
+              background: #fff;
+            }
+        
+            .stepper button {
+              width: 40px;
+              height: 38px;
+              border: none;
+              background: #eef5f2;
+              color: #0B3D2E;
+              font-weight: 700;
+              cursor: pointer;
+            }
+        
+            .stepper input {
+              width: 100%;
+              border: none;
+              text-align: center;
+              font-weight: 700;
+              outline: none;
+            }
+        
+            .summary-card {
+              position: sticky;
+              top: 90px;
+            }
+        
+            .summary-img {
+              width: 100%;
+              height: 180px;
+              object-fit: cover;
+              border-radius: 10px;
+              margin-bottom: 14px;
+            }
+        
+            .summary-row {
+              display: flex;
+              justify-content: space-between;
+              gap: 12px;
+              padding: 8px 0;
+              border-bottom: 1px dashed #e5e7eb;
+              font-size: 14px;
+            }
+        
+            .summary-total {
+              display: flex;
+              justify-content: space-between;
+              align-items: baseline;
+              padding-top: 14px;
+              font-size: 20px;
+              font-weight: 700;
+              color: #b91c1c;
+            }
+        
+            .btn-submit-booking {
+              width: 100%;
+              padding: 14px;
+              border-radius: 999px;
+              border: 1.5px solid #D4AF37;
+              background: #0B3D2E;
+              color: #D4AF37;
+              font-weight: 700;
+              letter-spacing: 0.5px;
+              cursor: pointer;
+              transition: 0.2s;
+            }
+        
+            .btn-submit-booking:hover {
+              background: #D4AF37;
+              color: #0B3D2E;
+            }
+        
+            .ai-note {
+              background: #f4f7f5;
+              border-left: 4px solid #D4AF37;
+              padding: 12px 14px;
+              border-radius: 8px;
+              font-size: 13px;
+              color: #374151;
+            }
+          </style>
+        
+          <!-- Tiêu đề phần đặt tour -->
+          <div class="booking-header">
+            <h1>ĐẶT TOUR LƯU ĐỘNG SAIGON RIVER</h1>
+            <p>Chọn tỉnh thành, khung giờ khởi hành tự động theo tuyến, số lượng khách và hoàn tất thông tin giữ vé.</p>
+          </div>
+        
+          <!-- Nút chọn nhanh tỉnh thành -->
+          <div class="province-pills" id="provincePills"></div>
+        
+          <div class="row g-4">
+            <!-- Cột trái: Form đặt tour -->
+            <div class="col-lg-8">
+              <form id="tourBookingForm" class="booking-card" novalidate>
+                <div class="row g-3 mb-4">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="provinceSelect">Tỉnh / Thành điểm đến</label>
+                    <select class="form-select" id="provinceSelect"></select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="departureDate">Ngày khởi hành</label>
+                    <input type="date" class="form-control" id="departureDate" required>
+                  </div>
+                </div>
+        
+                <!-- Khung giờ khởi hành do AI đề xuất theo từng chuyến -->
+                <div class="mb-4">
+                  <div class="d-flex justify-content-between align-items-center mb-2">
+                    <label class="form-label fw-semibold mb-0">Chọn giờ khởi hành (đề xuất theo tuyến)</label>
+                    <span class="badge text-bg-warning">Giờ chuẩn tuyến</span>
+                  </div>
+                  <div class="slot-grid" id="timeSlotGrid"></div>
+                </div>
+        
+                <!-- Chọn số người -->
+                <div class="row g-3 mb-4">
+                  <div class="col-sm-4">
+                    <label class="form-label fw-semibold">Người lớn</label>
+                    <div class="stepper">
+                      <button type="button" data-target="adults" data-delta="-1">-</button>
+                      <input type="number" id="adults" value="2" min="1" max="30" readonly>
+                      <button type="button" data-target="adults" data-delta="1">+</button>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label fw-semibold">Trẻ em (70% giá)</label>
+                    <div class="stepper">
+                      <button type="button" data-target="children" data-delta="-1">-</button>
+                      <input type="number" id="children" value="0" min="0" max="20" readonly>
+                      <button type="button" data-target="children" data-delta="1">+</button>
+                    </div>
+                  </div>
+                  <div class="col-sm-4">
+                    <label class="form-label fw-semibold">Em bé (&lt; 5 tuổi, miễn phí)</label>
+                    <div class="stepper">
+                      <button type="button" data-target="infants" data-delta="-1">-</button>
+                      <input type="number" id="infants" value="0" min="0" max="10" readonly>
+                      <button type="button" data-target="infants" data-delta="1">+</button>
+                    </div>
+                  </div>
+                </div>
+        
+                <!-- Thông tin hành khách & dịch vụ bổ sung -->
+                <h5 class="fw-bold text-success mb-3">Thông tin đặt vé</h5>
+                <div class="row g-3 mb-3">
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="customerName">Họ và tên người đặt</label>
+                    <input type="text" class="form-control" id="customerName" placeholder="VD: Nguyễn Minh Khoa" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="customerPhone">Số điện thoại</label>
+                    <input type="tel" class="form-control" id="customerPhone" placeholder="VD: 0901 234 567" required>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="customerEmail">Email nhận vé điện tử</label>
+                    <input type="email" class="form-control" id="customerEmail" placeholder="VD: khoa@example.com">
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="pickupPoint">Điểm đón tại TP.HCM</label>
+                    <select class="form-select" id="pickupPoint"></select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="seatPreference">Vị trí xe / tàu</label>
+                    <select class="form-select" id="seatPreference">
+                      <option value="Gần cửa sổ / Boong thoáng">Gần cửa sổ / Boong thoáng</option>
+                      <option value="Hàng ghế đầu">Hàng ghế đầu</option>
+                      <option value="Khu vực gia đình">Khu vực gia đình</option>
+                    </select>
+                  </div>
+                  <div class="col-md-6">
+                    <label class="form-label fw-semibold" for="paymentMethod">Hình thức thanh toán</label>
+                    <select class="form-select" id="paymentMethod">
+                      <option value="Giữ chỗ - Thanh toán tại bến/xe">Giữ chỗ - Thanh toán tại bến/xe</option>
+                      <option value="Chuyển khoản QR ngân hàng">Chuyển khoản QR ngân hàng</option>
+                      <option value="Ví điện tử">Ví điện tử</option>
+                    </select>
+                  </div>
+                  <div class="col-12">
+                    <label class="form-label fw-semibold" for="noteInput">Ghi chú thêm (ăn chay, ghế trẻ em...)</label>
+                    <textarea class="form-control" id="noteInput" rows="2" placeholder="Nhập yêu cầu đặc biệt nếu có"></textarea>
+                  </div>
+                </div>
+        
+                <div class="ai-note mb-4" id="aiAutoInfo"></div>
+        
+                <button type="submit" class="btn-submit-booking">XÁC NHẬN ĐẶT VÉ NGAY</button>
+              </form>
+            </div>
+        
+            <!-- Cột phải: Tóm tắt vé lưu động -->
+            <div class="col-lg-4">
+              <div class="summary-card">
+                <img id="summaryImage" class="summary-img" src="tourlongan.png" alt="Ảnh tour">
+                <h4 class="fw-bold mb-1" id="summaryTitle">Tour Long An 2N1D</h4>
+                <p class="text-muted small mb-3" id="summaryHighlights"></p>
+        
+                <div class="summary-row">
+                  <span>Ngày khởi hành</span>
+                  <strong id="summaryDate">--/--/----</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Giờ khởi hành</span>
+                  <strong id="summaryTime">06:15</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Điểm đón</span>
+                  <strong id="summaryPickup">Quận 1</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Hành khách</span>
+                  <strong id="summaryGuests">2 người lớn</strong>
+                </div>
+                <div class="summary-row">
+                  <span>Đơn giá / người lớn</span>
+                  <strong id="summaryUnitPrice">2.700.000 VNĐ</strong>
+                </div>
+        
+                <div class="summary-total">
+                  <span>Tổng tạm tính</span>
+                  <span id="summaryTotal">5.400.000 VNĐ</span>
+                </div>
+        
+                <div id="bookingConfirmation" class="alert alert-success mt-3 d-none mb-0" role="alert"></div>
+              </div>
+            </div>
+          </div>
+        
+          <script>
+            (function () {
+              const TOURS = {
+                "long-an": {
+                  name: "Long An",
+                  title: "Tour Long An 2N1D",
+                  price: 2700000,
+                  image: "tourlongan.png",
+                  highlights: "Rừng tràm Tân Lập, sông Vàm Cỏ Đông, Nhà trăm cột",
+                  pickups: ["Nhà Văn hóa Thanh Niên (Quận 1)", "Công viên 23/9 (Quận 1)", "Bến xe Miền Tây"],
+                  slots: [
+                    { time: "06:15", label: "Chuyến sớm", boat: "Xe 29 chỗ + Xuồng ba lá", seats: 12 },
+                    { time: "07:30", label: "Chuyến chuẩn", boat: "Limousine + Tàu sông", seats: 8 },
+                    { time: "13:30", label: "Chuyến chiều", boat: "Xe 16 chỗ + Cano", seats: 15 }
+                  ],
+                  aiTip: "Tặng kèm 1 phần nước mát lá sen & khăn lạnh cho mỗi khách; có hướng dẫn viên thuyết minh hệ sinh thái rừng tràm."
+                },
+                "vung-tau": {
+                  name: "Vũng Tàu",
+                  title: "Tour Vũng Tàu 2N1D",
+                  price: 4990000,
+                  image: "tourvungtau.jpg",
+                  highlights: "Bãi Sau, Tượng Chúa Kitô, hải sản ven biển",
+                  pickups: ["Bến Bạch Đằng (Quận 1)", "Ngã tư Hàng Xanh (Bình Thạnh)", "Cầu Sài Gòn"],
+                  slots: [
+                    { time: "05:45", label: "Chuyến bình minh", boat: "Xe ghế ngả + Tàu cao tốc", seats: 10 },
+                    { time: "08:00", label: "Chuyến chuẩn", boat: "Xe 29 chỗ VIP", seats: 14 },
+                    { time: "14:00", label: "Chuyến chiều", boat: "Limousine biển", seats: 6 }
+                  ],
+                  aiTip: "Đã bao gồm vé check-in điểm ven biển và hỗ trợ sắp xếp phòng nghỉ gần Bãi Sau theo đoàn."
+                },
+                "binh-duong": {
+                  name: "Bình Dương",
+                  title: "Tour Bình Dương 2N1D",
+                  price: 2340000,
+                  image: "tourbinhduong.jpg",
+                  highlights: "Miệt vườn Lái Thiêu, gốm cổ, sông Sài Gòn",
+                  pickups: ["Ngã tư Thủ Đức", "Trung tâm Quận 1", "Ngã tư Bình Phước"],
+                  slots: [
+                    { time: "07:00", label: "Chuyến vườn xanh", boat: "Xe 16 chỗ + Đò gỗ", seats: 11 },
+                    { time: "08:45", label: "Chuyến chuẩn", boat: "Xe 29 chỗ", seats: 16 },
+                    { time: "13:00", label: "Chuyến chiều", boat: "Limousine", seats: 7 }
+                  ],
+                  aiTip: "Kèm suất nếm trái cây miệt vườn theo mùa và hướng dẫn tham quan lò gốm truyền thống."
+                },
+                "tien-giang": {
+                  name: "Tiền Giang",
+                  title: "Tour Tiền Giang 2N1D",
+                  price: 2000000,
+                  image: "tourtiengiang.jpg",
+                  highlights: "Cù lao Thới Sơn, Chợ nổi Cái Bè, Chùa Vĩnh Tràng",
+                  pickups: ["Quận 1 (Trung tâm)", "Quận 5 (Chợ Lớn)", "Bến xe Miền Tây"],
+                  slots: [
+                    { time: "06:30", label: "Chuyến sông Tiền", boat: "Xe 29 chỗ + Xuồng ba lá", seats: 9 },
+                    { time: "07:45", label: "Chuyến chuẩn", boat: "Tàu du lịch + Đờn ca tài tử", seats: 13 },
+                    { time: "12:45", label: "Chuyến chiều", boat: "Xe 16 chỗ", seats: 10 }
+                  ],
+                  aiTip: "Bao gồm trải nghiệm nghe đờn ca tài tử Nam Bộ, mật ong chanh và bảo hiểm du lịch trọn tuyến."
+                },
+                "can-tho": {
+                  name: "Cần Thơ",
+                  title: "Tour Cần Thơ 2N1D",
+                  price: 1450000,
+                  image: "tourcantho.jpg",
+                  highlights: "Chợ nổi Cái Răng, Bến Ninh Kiều, sông Hậu",
+                  pickups: ["Quận 1 (Trung tâm)", "Quận 5 (Chợ Lớn)", "Cao tốc Trung Lương - Mỹ Thuận"],
+                  slots: [
+                    { time: "05:30", label: "Chuyến sớm", boat: "Xe giường nằm/ghế VIP", seats: 12 },
+                    { time: "07:15", label: "Chuyến chuẩn", boat: "Xe 29 chỗ + Tàu sông Hậu", seats: 8 },
+                    { time: "22:30", label: "Chuyến đêm đón chợ nổi", boat: "Xe đêm + Ghe máy Cái Răng", seats: 6 }
+                  ],
+                  aiTip: "Chuyến đêm hỗ trợ cập bến kịp đón bình minh Chợ nổi Cái Răng; có suất ăn nhẹ dọc đường."
+                },
+                "da-lat": {
+                  name: "Đà Lạt",
+                  title: "Tour Đà Lạt 3N2D",
+                  price: 3400000,
+                  image: "tourdalat.jpg",
+                  highlights: "Hồ Tuyền Lâm, đồi thông, trải nghiệm thuyền kayak",
+                  pickups: ["Quận 1 (Trung tâm)", "Ngã tư Hàng Xanh", "Sân bay Tân Sơn Nhất (cổng ngoài)"],
+                  slots: [
+                    { time: "06:00", label: "Chuyến cao nguyên", boat: "Xe Limousine 18 chỗ", seats: 5 },
+                    { time: "22:00", label: "Chuyến đêm", boat: "Xe phòng đôi", seats: 9 },
+                    { time: "23:15", label: "Chuyến muộn", boat: "Xe giường nằm", seats: 14 }
+                  ],
+                  aiTip: "Tặng áo khoác mỏng giữ ấm khi dạo hồ sáng sớm và hỗ trợ đặt lịch chụp ảnh đồi thông."
+                },
+                "tay-ninh": {
+                  name: "Tây Ninh",
+                  title: "Tour Tây Ninh 2N1D",
+                  price: 1990000,
+                  image: "tuortayninh.jpg",
+                  highlights: "Hồ Dầu Tiếng, núi Bà Đen, ẩm thực đặc sản",
+                  pickups: ["Quận 1 (Trung tâm)", "An Sương (Quận 12)", "Củ Chi (điểm hẹn)"],
+                  slots: [
+                    { time: "06:20", label: "Chuyến hành hương & hồ", boat: "Xe 29 chỗ + Thuyền hồ", seats: 15 },
+                    { time: "07:40", label: "Chuyến chuẩn", boat: "Limousine", seats: 10 },
+                    { time: "13:15", label: "Chuyến chiều", boat: "Xe 16 chỗ", seats: 12 }
+                  ],
+                  aiTip: "Kèm bản đồ điểm dừng chân ven hồ Dầu Tiếng và hỗ trợ xuất hóa đơn / mã giữ chỗ nhanh qua SMS."
+                }
+              };
+        
+              const keys = Object.keys(TOURS);
+              let currentKey = "long-an";
+              let selectedSlotIndex = 0;
+        
+              const pillsEl = document.getElementById("provincePills");
+              const selectEl = document.getElementById("provinceSelect");
+              const dateEl = document.getElementById("departureDate");
+              const slotsEl = document.getElementById("timeSlotGrid");
+              const pickupEl = document.getElementById("pickupPoint");
+              const aiNoteEl = document.getElementById("aiAutoInfo");
+              const formEl = document.getElementById("tourBookingForm");
+              const confirmEl = document.getElementById("bookingConfirmation");
+        
+              const today = new Date();
+              today.setDate(today.getDate() + 1);
+              dateEl.value = today.toISOString().split("T")[0];
+        
+              function formatVND(amount) {
+                return amount.toLocaleString("vi-VN") + " VNĐ";
+              }
+        
+              function renderProvinceControls() {
+                pillsEl.innerHTML = keys.map(k =>
+                  `<button type="button" class="province-pill ${k === currentKey ? "active" : ""}" data-key="${k}">${TOURS[k].name}</button>`
+                ).join("");
+        
+                selectEl.innerHTML = keys.map(k =>
+                  `<option value="${k}" ${k === currentKey ? "selected" : ""}>${TOURS[k].title} (${formatVND(TOURS[k].price)})</option>`
+                ).join("");
+              }
+        
+              function renderSlotsAndPickups() {
+                const tour = TOURS[currentKey];
+                selectedSlotIndex = 0;
+        
+                slotsEl.innerHTML = tour.slots.map((s, idx) => `
+                  <button type="button" class="slot-btn ${idx === 0 ? "active" : ""}" data-slot="${idx}">
+                    <div class="slot-time">${s.time}</div>
+                    <div class="slot-meta">${s.label} • Còn ${s.seats} chỗ</div>
+                    <div class="slot-meta">${s.boat}</div>
+                  </button>
+                `).join("");
+        
+                pickupEl.innerHTML = tour.pickups.map(p => `<option value="${p}">${p}</option>`).join("");
+                aiNoteEl.innerHTML = `<strong>Thông tin bổ sung cho ${tour.name}:</strong> ${tour.aiTip}`;
+              }
+        
+              function updateSummary() {
+                const tour = TOURS[currentKey];
+                const slot = tour.slots[selectedSlotIndex] || tour.slots[0];
+                const adults = Math.max(1, parseInt(document.getElementById("adults").value, 10) || 1);
+                const children = Math.max(0, parseInt(document.getElementById("children").value, 10) || 0);
+                const infants = Math.max(0, parseInt(document.getElementById("infants").value, 10) || 0);
+        
+                const total = adults * tour.price + children * Math.round(tour.price * 0.7);
+        
+                document.getElementById("summaryImage").src = tour.image;
+                document.getElementById("summaryImage").alt = tour.title;
+                document.getElementById("summaryTitle").textContent = tour.title;
+                document.getElementById("summaryHighlights").textContent = tour.highlights;
+                document.getElementById("summaryDate").textContent = dateEl.value || "--/--/----";
+                document.getElementById("summaryTime").textContent = `${slot.time} (${slot.label})`;
+                document.getElementById("summaryPickup").textContent = pickupEl.value;
+        
+                const parts = [`${adults} người lớn`];
+                if (children > 0) parts.push(`${children} trẻ em`);
+                if (infants > 0) parts.push(`${infants} em bé`);
+                document.getElementById("summaryGuests").textContent = parts.join(", ");
+        
+                document.getElementById("summaryUnitPrice").textContent = formatVND(tour.price);
+                document.getElementById("summaryTotal").textContent = formatVND(total);
+              }
+        
+              function switchProvince(key) {
+                if (!TOURS[key]) return;
+                currentKey = key;
+                confirmEl.classList.add("d-none");
+                renderProvinceControls();
+                renderSlotsAndPickups();
+                updateSummary();
+              }
+        
+              pillsEl.addEventListener("click", (e) => {
+                const btn = e.target.closest(".province-pill");
+                if (btn) switchProvince(btn.dataset.key);
+              });
+        
+              selectEl.addEventListener("change", (e) => switchProvince(e.target.value));
+        
+              slotsEl.addEventListener("click", (e) => {
+                const btn = e.target.closest(".slot-btn");
+                if (!btn) return;
+                selectedSlotIndex = Number(btn.dataset.slot);
+                slotsEl.querySelectorAll(".slot-btn").forEach((el, i) => el.classList.toggle("active", i === selectedSlotIndex));
+                updateSummary();
+              });
+        
+              document.querySelectorAll(".stepper button").forEach(btn => {
+                btn.addEventListener("click", () => {
+                  const input = document.getElementById(btn.dataset.target);
+                  const min = Number(input.min);
+                  const max = Number(input.max);
+                  const next = Math.min(max, Math.max(min, (Number(input.value) || 0) + Number(btn.dataset.delta)));
+                  input.value = next;
+                  updateSummary();
+                });
+              });
+        
+              [dateEl, pickupEl].forEach(el => el.addEventListener("change", updateSummary));
+        
+              formEl.addEventListener("submit", (e) => {
+                e.preventDefault();
+                const name = document.getElementById("customerName").value.trim();
+                const phone = document.getElementById("customerPhone").value.trim();
+                if (!name || !phone) {
+                  confirmEl.className = "alert alert-danger mt-3 mb-0";
+                  confirmEl.textContent = "Vui lòng nhập đầy đủ họ tên và số điện thoại.";
+                  return;
+                }
+        
+                const tour = TOURS[currentKey];
+                const slot = tour.slots[selectedSlotIndex];
+                const code = "SGR-" + Math.floor(100000 + Math.random() * 900000);
+                const seatPref = document.getElementById("seatPreference").value;
+                const pay = document.getElementById("paymentMethod").value;
+        
+                confirmEl.className = "alert alert-success mt-3 mb-0";
+                confirmEl.innerHTML = `
+                  <strong>Giữ vé thành công! Mã: ${code}</strong><br>
+                  Khách: ${name} (${phone})<br>
+                  Tuyến: ${tour.title} • ${dateEl.value} lúc ${slot.time}<br>
+                  Ghế/Tàu: ${seatPref} • Thanh toán: ${pay}<br>
+                  Tổng: <strong>${document.getElementById("summaryTotal").textContent}</strong>
+                `;
+              });
+        
+              renderProvinceControls();
+              renderSlotsAndPickups();
+              updateSummary();
+            })();
+          </script>
+        </div>
+
+
+              
+                <!-- FOOTER -->
+              <footer class="footer">
+                  <div class="footer-container">
+                    <!-- Tên thương hiệu & Bản quyền -->
+                    <div class="footer-brand">
+                      <p class="logo">SAIGON<span>RIVER</span></p>
+                      <p class="copyright">© 2026 SaiGonRiver. Bảo lưu mọi quyền.</p>
+                    </div>
+                
+                    <!-- Liên kết nhanh -->
+                    <div class="footer-links">
+                      <a href="#tours">Danh sách tour</a>
+                      <a href="#">Hướng dẫn đặt tour</a>
+                      <a href="#">Chính sách</a>
+                    </div>
+                
+                    <!-- Liên hệ -->
+                    <div class="footer-contact">
+                      <p>Hotline: <strong>1900 1234</strong></p>
+                      <p>Email: contact@SaiGonRiver.vn</p>
+                    </div>
+                  </div>
+                </footer>
+                <!-- /FOOTER -->
+  </body>
+  </html>

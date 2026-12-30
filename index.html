@@ -1,0 +1,1223 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SAIGON DRIVER đặt tour du lịch</title>
+    <link rel="icon" type="image/png" href="logosaigon.png">
+</head>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.13.2/font/bootstrap-icons.min.css">
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.8/dist/js/bootstrap.bundle.min.js"></script>
+    <style>
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+  background-color: #f4f7f5; /* hoặc #ffffff */
+  margin: 0;
+}
+
+.container {
+    width: 96%;
+    margin: auto;
+}
+
+
+
+.noidung{
+            color: brown;
+        }
+        .img{
+            margin-left:100px;
+        }
+        .col-md-3{
+            margin-bottom: 40px;
+        }
+
+/* Chia 5 cột trên 1 hàng cho lưới tour (giữ nguyên class col-md-3) */
+@media (min-width: 768px) {
+  .tour-grid-5 .col-md-3 {
+    flex: 0 0 20%;
+    max-width: 20%;
+  }
+}
+
+         .header {
+            height: 80px;
+            border: 1px solid #ddd;
+            display: flex;
+            align-items: center;
+        }
+
+        .logo {
+    width:500px;
+    height: 75px;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+}
+
+        .hotline {
+            color: red;
+            font-weight: bold;
+            margin-left: 20px;
+        }
+        .menu {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 25px;
+        }
+
+        .menu a {
+            text-decoration: none;
+            color: black;
+            font-size: 15px;
+        }
+
+        .search {
+            border-left: 1px solid #ddd;
+            padding-left: 15px;
+            color: gray;
+        }
+      .card a{
+    transition: 0.3s;
+}
+
+    .card a:hover{
+    transform: scale(1.05);
+}
+.card-text{
+    color: brown;
+    font-weight: bold;}
+
+    .header {
+    height: 120px;
+    width: 100%;
+    background-color: #087e70;
+    display: flex;
+    align-items: center;
+    padding: 5px 25px;
+    overflow: visible;
+}
+
+.header .logo {
+    width: 250px;
+    height: 120px;
+    max-height: none;
+    object-fit: contain;
+    object-position: left center;
+    display: block;
+    flex-shrink: 0;
+    margin: 0;
+}
+
+.header .logo img {
+  max-height: 32px;
+  margin-right: 8px;
+}
+
+.header .logo h1 {
+  font-size: 30px;
+  margin: 0;
+  font-weight: 700;
+  color: var(--heading-color);
+}
+
+.header .logo h1 span {
+  color: var(--accent-color);
+}
+
+.scrolled .header {
+  box-shadow: 0px 0 18px rgba(0, 0, 0, 0.1);
+}
+
+/*--------------------------------------------------------------
+# Navigation Menu
+--------------------------------------------------------------*/
+/* Navmenu - Desktop */
+@media (min-width: 1200px) {
+  .navmenu {
+    padding: 0;
+  }
+  .navmenu a {
+    text-decoration: none;
+  }
+
+  .navmenu ul {
+    margin: 0;
+    padding: 0;
+    display: flex;
+    list-style: none;
+    align-items: center;
+  }
+
+  .navmenu li {
+    position: relative;
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-color);
+    padding: 18px 15px;
+    font-size: 16px;
+    font-family: var(--nav-font);
+    font-weight: 400;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    transition: 0.3s;
+  }
+
+  .navmenu li:last-child a {
+    padding-right: 0;
+  }
+
+  .navmenu li:hover>a,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-hover-color);
+  }
+
+  .navmenu .dropdown ul {
+    margin: 0;
+    padding: 10px 0;
+    background: var(--nav-dropdown-background-color);
+    display: block;
+    position: absolute;
+    visibility: hidden;
+    left: 14px;
+    top: 130%;
+    opacity: 0;
+    transition: 0.3s;
+    border-radius: 4px;
+    z-index: 99;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+    background-color:palevioletred;
+  }
+
+  .navmenu .dropdown ul li {
+    min-width: 200px;
+  }
+
+  .navmenu .dropdown ul a {
+    padding: 10px 20px;
+    font-size: 15px;
+    text-transform: none;
+    color: var(--nav-dropdown-color);
+  }
+
+  .navmenu .dropdown ul a i {
+    font-size: 12px;
+  }
+
+  .navmenu .dropdown ul a:hover,
+  .navmenu .dropdown ul .active:hover,
+  .navmenu .dropdown ul li:hover>a {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .dropdown:hover>ul {
+    opacity: 1;
+    top: 100%;
+    visibility: visible;
+  }
+
+  .navmenu .dropdown .dropdown ul {
+    top: 0;
+    left: -90%;
+    visibility: hidden;
+  }
+
+  .navmenu .dropdown .dropdown:hover>ul {
+    opacity: 1;
+    top: 0;
+    left: -100%;
+    visibility: visible;
+  }
+}
+
+/* Navmenu - Mobile */
+@media (max-width: 1199px) {
+  .mobile-nav-toggle {
+    color: var(--nav-color);
+    font-size: 28px;
+    line-height: 0;
+    margin-right: 10px;
+    cursor: pointer;
+    transition: color 0.3s;
+  }
+
+  .navmenu {
+    padding: 0;
+    z-index: 9997;
+  }
+
+  .navmenu ul {
+    display: none;
+    list-style: none;
+    position: absolute;
+    inset: 60px 20px 20px 20px;
+    padding: 10px 0;
+    margin: 0;
+    border-radius: 6px;
+    background-color: var(--nav-mobile-background-color);
+    overflow-y: auto;
+    transition: 0.3s;
+    z-index: 9998;
+    box-shadow: 0px 0px 30px rgba(0, 0, 0, 0.1);
+  }
+
+  .navmenu a,
+  .navmenu a:focus {
+    color: var(--nav-dropdown-color);
+    padding: 10px 20px;
+    font-family: var(--nav-font);
+    font-size: 17px;
+    font-weight: 500;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    white-space: nowrap;
+    transition: 0.3s;
+  }
+
+  .navmenu a i,
+  .navmenu a:focus i {
+    font-size: 12px;
+    line-height: 0;
+    margin-left: 5px;
+    width: 30px;
+    height: 30px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 50%;
+    transition: 0.3s;
+    background-color: color-mix(in srgb, var(--accent-color), transparent 90%);
+  }
+
+  .navmenu a i:hover,
+  .navmenu a:focus i:hover {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+  }
+
+  .navmenu a:hover,
+  .navmenu .active,
+  .navmenu .active:focus {
+    color: var(--nav-dropdown-hover-color);
+  }
+
+  .navmenu .active i,
+  .navmenu .active:focus i {
+    background-color: var(--accent-color);
+    color: var(--contrast-color);
+    transform: rotate(180deg);
+  }
+
+  .navmenu .dropdown ul {
+    position: static;
+    display: none;
+    z-index: 99;
+    padding: 10px 0;
+    margin: 10px 20px;
+    background-color: var(--nav-dropdown-background-color);
+    border: 1px solid color-mix(in srgb, var(--default-color), transparent 90%);
+    box-shadow: none;
+    transition: all 0.5s ease-in-out;
+  }
+
+  .navmenu .dropdown ul ul {
+    background-color: rgba(62, 131, 199, 0.603);
+  }
+
+  .navmenu .dropdown>.dropdown-active {
+    display: block;
+    background-color: rgba(33, 37, 41, 0.03);
+  }
+
+  .mobile-nav-active {
+    overflow: hidden;
+  }
+
+  .mobile-nav-active .mobile-nav-toggle {
+    color: #fff;
+    position: absolute;
+    font-size: 32px;
+    top: 15px;
+    right: 15px;
+    margin-right: 0;
+    z-index: 9999;
+  }
+
+  .mobile-nav-active .navmenu {
+    position: fixed;
+    overflow: hidden;
+    inset: 0;
+    background: rgba(33, 37, 41, 0.8);
+    transition: 0.3s;
+  }
+
+  .mobile-nav-active .navmenu>ul {
+    display: block;
+  }
+}
+
+/* Header phủ toàn màn hình */
+
+#header {
+    width: 100%;
+    height: 80px;
+    background-color: #075985;
+}
+#navmenu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-size: 20px;
+}
+
+#navmenu {
+    width: 100%;
+}
+
+#navmenu > ul {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 170px;
+    width: 100%;
+    margin: 0;
+    padding: 20px 0;
+    list-style: none;
+}
+
+#navmenu > ul > li {
+    position: relative;
+}
+
+#navmenu a {
+    text-decoration: none;
+    color: #ffffff;
+    font-family: Arial, Helvetica, sans-serif;
+}
+/* SEARCH-BOX */
+
+.search-box form {
+    display: flex;
+    align-items: center;
+    width: 800px;
+    height: 42px;
+    background-color: white;
+    border: 2px solid #087e70;
+    border-radius: 30px;
+    overflow: hidden;
+}
+
+.search-box input {
+    flex: 1;
+    width: 100%;
+    height: 100%;
+    border: none;
+    outline: none;
+    padding: 0 15px;
+    font-size: 14px;
+}
+
+.search-box button {
+    height: 100%;
+    padding: 0 18px;
+    border: none;
+    background-color: #F5AA42;
+    color: white;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.3s;
+}
+
+.search-box button:hover {
+    background-color: #f5aa42;
+    color: #073d35;
+}
+
+/* dattour */
+.btn-book {
+  padding: 14px 36px;
+  background-color: #0B3D2E;
+  color: #D4AF37;
+  border: 1.5px solid #D4AF37;
+  border-radius: 999px;
+  font-size: 15px;
+  font-weight: bold;
+  letter-spacing: 0.6px;
+  cursor: pointer;
+  font-family: Arial, sans-serif;
+  box-shadow: 0 6px 16px rgba(11, 61, 46, 0.22);
+  transition: background-color 0.2s ease, color 0.2s ease, transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.btn-book:hover {
+  background-color: #D4AF37;
+  color: #0B3D2E;
+  transform: translateY(-2px);
+  box-shadow: 0 8px 20px rgba(212, 175, 55, 0.35);
+}
+
+.btn-book:active {
+  transform: translateY(0);
+}
+/* /dattour */
+/* /SEARCH-BOX */
+
+.tieude{
+    color: #D4AF37;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+/* vungdatdepnhat */
+.best-destinations {
+  width: 100%;
+  padding: 56px 5%;
+  background-color: #ffffff;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.section-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.section-header .subtitle {
+  color: #D4AF37;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.section-header .title {
+  color: #0B3D2E;
+  font-size: 30px;
+  margin: 0;
+}
+
+.destinations-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 20px;
+}
+
+.dest-card {
+  position: relative;
+  display: block;
+  height: 300px;
+  border-radius: 10px;
+  overflow: hidden;
+  text-decoration: none;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+}
+
+.dest-card img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  display: block;
+  transition: transform 0.4s ease;
+}
+
+.dest-card:hover img {
+  transform: scale(1.08);
+}
+
+.dest-overlay {
+  position: absolute;
+  bottom: 0;
+  left: 0;
+  right: 0;
+  padding: 20px 16px;
+  background: linear-gradient(transparent, rgba(11, 61, 46, 0.9));
+  color: #ffffff;
+}
+
+.dest-overlay h3 {
+  font-size: 20px;
+  color: #D4AF37;
+  margin: 0 0 4px;
+}
+
+.dest-overlay p {
+  font-size: 13px;
+  margin: 0;
+  color: #e5e7eb;
+}
+
+/* Responsive */
+@media (max-width: 992px) {
+  .destinations-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .destinations-grid {
+    grid-template-columns: 1fr;
+  }
+  .dest-card {
+    height: 240px;
+  }
+}
+/* /vungdatdepnhat */
+
+/* Dambaochatluong */
+.why-us {
+  width: 100%;
+  padding: 56px 5%;
+  background-color: #f4f7f5;
+  box-sizing: border-box;
+  font-family: Arial, sans-serif;
+}
+
+.why-us-header {
+  text-align: center;
+  margin-bottom: 36px;
+}
+
+.why-us-subtitle {
+  color: #D4AF37;
+  font-size: 14px;
+  font-weight: bold;
+  text-transform: uppercase;
+  letter-spacing: 1px;
+  margin: 0 0 8px;
+}
+
+.why-us-title {
+  color: #0B3D2E;
+  font-size: 30px;
+  margin: 0;
+}
+
+.why-us-grid {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 24px;
+}
+
+.why-card {
+  background: #ffffff;
+  padding: 28px 22px;
+  border-radius: 10px;
+  text-align: center;
+  border-bottom: 3px solid #D4AF37;
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.06);
+  transition: transform 0.2s ease;
+}
+
+.why-card:hover {
+  transform: translateY(-4px);
+}
+
+.why-icon {
+  width: 56px;
+  height: 56px;
+  margin: 0 auto 16px;
+  background-color: #eef5f2;
+  border-radius: 50%;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 26px;
+}
+
+.why-card h3 {
+  color: #0B3D2E;
+  font-size: 18px;
+  margin: 0 0 10px;
+}
+
+.why-card p {
+  color: #555;
+  font-size: 14px;
+  line-height: 1.6;
+  margin: 0;
+}
+
+/* LABEL-INPUT */
+.form-group {
+    display: flex;
+    align-items: center;
+    margin-bottom: 12px;
+}
+
+.form-group label {
+    width: 120px;
+    flex-shrink: 0;
+}
+
+.form-group input {
+    width: 250px;
+    height: 32px;
+    box-sizing: border-box;
+}
+/* /LABEL-INPUT */
+
+
+/* HOVER LABEL */
+.card {
+    transition: all 0.3s ease;
+    overflow: hidden;
+    cursor: pointer;
+}
+
+.card {
+    transition: box-shadow 0.3s ease;
+    overflow: hidden;
+}
+
+.card:hover {
+    box-shadow: 0 8px 20px rgba(0, 0, 0, 0.2);
+}
+
+.card img {
+    transition: transform 0.3s ease;
+}
+
+.card:hover img {
+    transform: scale(1.05);
+}
+/* /HOVER LABEL */
+
+/* Hover ảnh */
+.news-item:hover img {
+    transform: scale(1.08);
+}
+
+/* Tự động chia 2 cột trên máy tính bảng và 1 cột trên điện thoại */
+@media (max-width: 992px) {
+  .why-us-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+}
+
+@media (max-width: 576px) {
+  .why-us-grid {
+    grid-template-columns: 1fr;
+  }
+}
+/* /Dambaochatluong */
+
+/* LIEN HE */
+.floating-contact-bar {
+        position: fixed;
+        right: 22px;
+        bottom: 24px;
+        z-index: 1050;
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+        font-family: Arial, sans-serif;
+      }
+  
+      .contact-circle-btn {
+        position: relative;
+        width: 56px;
+        height: 56px;
+        border-radius: 50%;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        color: #ffffff;
+        text-decoration: none;
+        font-size: 24px;
+        box-shadow: 0 8px 20px rgba(11, 61, 46, 0.28);
+        border: 2px solid #D4AF37;
+        transition: transform 0.2s ease, box-shadow 0.2s ease;
+      }
+  
+      .contact-circle-btn:hover {
+        transform: translateY(-3px) scale(1.05);
+        box-shadow: 0 12px 24px rgba(11, 61, 46, 0.36);
+        color: #ffffff;
+      }
+  
+      .contact-circle-btn.zalo {
+        background: #0068ff;
+        font-size: 13px;
+        font-weight: 800;
+        letter-spacing: 0.3px;
+      }
+  
+      .contact-circle-btn.messenger {
+        background: linear-gradient(135deg, #00b2ff, #006aff);
+      }
+  
+      .contact-circle-btn.phone {
+        background: #0B3D2E;
+        animation: pulsePhone 2.2s infinite;
+      }
+  
+      .contact-label {
+        position: absolute;
+        right: 66px;
+        white-space: nowrap;
+        background: #0B3D2E;
+        color: #D4AF37;
+        border: 1px solid #D4AF37;
+        padding: 6px 12px;
+        border-radius: 999px;
+        font-size: 13px;
+        font-weight: 700;
+        opacity: 0;
+        pointer-events: none;
+        transform: translateX(8px);
+        transition: opacity 0.2s ease, transform 0.2s ease;
+      }
+  
+      .contact-circle-btn:hover .contact-label {
+        opacity: 1;
+        transform: translateX(0);
+      }
+  
+      @keyframes pulsePhone {
+        0% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0.55); }
+        70% { box-shadow: 0 0 0 12px rgba(212, 175, 55, 0); }
+        100% { box-shadow: 0 0 0 0 rgba(212, 175, 55, 0); }
+      }
+  
+      @media (max-width: 576px) {
+        .floating-contact-bar {
+          right: 14px;
+          bottom: 16px;
+          gap: 10px;
+        }
+        .contact-circle-btn {
+          width: 50px;
+          height: 50px;
+          font-size: 20px;
+        }
+        .contact-label {
+          display: none;
+        }
+      }
+      /* /LIEN HE */
+
+/* FOOTER */
+.footer {
+  background-color: #0B3D2E;
+  color: #e5e7eb;
+  border-top: 4px solid #D4AF37;
+  padding: 32px 16px;
+  font-family: Arial, sans-serif;
+}
+
+.footer-container {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 20px;
+  font-size: 14px;
+}
+
+.footer-brand .logo {
+  font-size: 20px;
+  font-weight: bold;
+  color: #ffffff;
+  margin: 0;
+}
+
+.footer-brand .logo span {
+  color: #D4AF37;
+}
+
+.footer-brand .copyright {
+  font-size: 12px;
+  color: #9ca3af;
+  margin: 4px 0 0;
+}
+
+.footer-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 24px;
+}
+
+.footer-links a {
+  color: #e5e7eb;
+  text-decoration: none;
+  transition: color 0.2s;
+}
+
+.footer-links a:hover {
+  color: #D4AF37;
+}
+
+.footer-contact {
+  font-size: 12px;
+  text-align: right;
+  line-height: 1.6;
+}
+
+.footer-contact p {
+  margin: 0;
+}
+
+.footer-contact strong {
+  color: #D4AF37;
+}
+
+/* Tự động xếp dọc căn giữa trên điện thoại */
+@media (max-width: 768px) {
+  .footer-container {
+    flex-direction: column;
+    text-align: center;
+  }
+  .footer-contact {
+    text-align: center;
+  }
+}
+/* /FOOTER */
+    </style>
+</head>
+<body>
+    <div class="container-fluid header">
+        <!-- LOGO -->
+       <a href="index.html"><img src="logosaigon.png" class="logo" alt="saigonriver"></a> 
+        <img src="saigonsongnuoc.jpg" alt="" width="350px">
+
+        <!-- THANH TÌM KIẾM -->
+        <div class="search-box">
+            <form action="#" method="get">
+                <input type="text" name="keyword" placeholder="Nhập từ khóa tìm kiếm...">
+                <button type="submit">
+                    <i class="bi bi-search"></i>
+                    Tìm kiếm
+                </button>   
+            </form>
+        </div>
+
+        <!-- HOTLINE -->
+       <a href="dattour.html"> <button type="button" class="btn-book">ĐẶT TOUR NGAY</button> </a>
+
+        <!-- MENU -->
+        <div class="menu " >
+            <a href="#">Đăng nhập</a>
+            <a href="#">Đăng ký</a>
+        </div>
+    </div>
+
+    <!-- HEADER -->
+    <header id="header" class="header sticky-top">
+        <div class="container-fluid">
+            <nav id="navmenu" class="navmenu">
+                <ul>
+                    <li><a href="longan.html" class="active">LONG AN</a></li>
+                    <li><a href="vungtau.html">BÀ RỊA - VŨNG TÀU</a></li>
+                    <li><a href="binhduong.html">BÌNH DƯƠNG</a></li>
+                    <li><a href="pickleball.html">BẾN TRE</a></li>
+                    <li><a href="cantho.html">CẦN THƠ</a></li>
+                </ul>
+                <i class="mobile-nav-toggle d-xl-none bi bi-list"></i>
+            </nav>
+        </div>
+    </header>
+    <!-- /HEADER -->
+
+    <!-- CAROUSEL -->
+    <div class="container mt-3">
+        <div id="carouselExampleControls" class="carousel slide" data-bs-ride="carousel">
+            <div class="carousel-inner">
+                <div class="carousel-item active" data-bs-interval="900">
+                    <img src="LOGO3TINHTHANH.png" class="d-block w-100" alt="">
+                </div>
+                <div class="carousel-item" data-bs-interval="1500">
+                    <img src="LOGOLONGAN.png" class="d-block w-100" alt="">
+                </div>
+                <div class="carousel-item" data-bs-interval="1500">
+                    <img src="LONGAN.JPG" class="d-block w-100" alt="">
+                </div>
+            </div>
+            <button class="carousel-control-prev" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="prev">
+                <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Previous</span>
+            </button>
+            <button class="carousel-control-next" type="button" data-bs-target="#carouselExampleControls" data-bs-slide="next">
+                <span class="carousel-control-next-icon" aria-hidden="true"></span>
+                <span class="visually-hidden">Next</span>
+            </button>
+        </div>
+    </div>
+
+    <!-- KHU DU LỊCH (5 CỘT / HÀNG) -->
+    <div class="tieude" align="center"><h1>KHU DU LỊCH</h1></div>
+
+    <div class="container tour-grid-5">
+        <div class="row justify-content-center g-3">
+            <!-- SP1 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourlongan.png" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Long An 2N1D</h5>
+                        <p class="card-text">2.700.000 VND</p>
+                        <a href="longan.html"><button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP2 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourvungtau.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Vũng Tàu 2N1D</h5>
+                        <p class="card-text">4.990.000 VND</p>
+                        <a href="vungtau.html"><button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP3 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourbinhduong.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Bình Dương 2N1D</h5>
+                        <p class="card-text">2.340.000 VND</p>
+                        <a href="binhduong.html"><button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP4 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourtiengiang.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Tiền Giang 2N1D</h5>
+                        <p class="card-text">2.000.000 VND</p>
+                        <a href="tiengiang.html"><button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP5 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourcantho.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Cần Thơ 2N1D</h5>
+                        <p class="card-text">1.450.000 VND</p>
+                        <a href="cantho.html"><button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP6 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourbentre.png" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Bến Tre 3N2D</h5>
+                        <p class="card-text">1.890.000 VND</p>
+                       <a href="bentre.html"> <button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP7 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourmytho.png" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Mỹ Tho 3N2D</h5>
+                        <p class="card-text">2.480.000 VND</p>
+                        <a href="mytho.html"><button class="btn btn-success">XEM CHI TIẾT</button></a> 
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP8 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourvinhlong.png" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Vĩnh Long 2N2D</h5>
+                        <p class="card-text">1.780.000 VND</p>
+                      <a href="vinhlong.html">  <button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP9 -->
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tourdalat.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Đà Lạt 3N2D</h5>
+                        <p class="card-text">3.400.000 VND</p>
+                       <a href="dalat.html"> <button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+
+            <!-- SP10 --> 
+            <div class="col-md-3">
+                <div class="card h-100">
+                    <img src="tuortayninh.jpg" class="w-100" alt="">
+                    <div class="card-body">
+                        <h5 class="card-title">Tour Tây Ninh 2N1D</h5>
+                        <p class="card-text">1.990.000 VND</p>
+                     <a href="tayninh.html">   <button class="btn btn-success">XEM CHI TIẾT</button></a>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <section class="best-destinations">
+        <div class="section-header">
+            <p class="subtitle">Khám Phá Việt Nam</p>
+            <h2 class="title">Những Vùng Đất Đẹp Nhất</h2>
+        </div>
+
+        <div class="destinations-grid">
+            <!-- Long An -->
+            <a href="longan.html" class="dest-card">
+                <img src="rungtrantanlap.png" alt="Long An">
+                <div class="dest-overlay">
+                    <h3>Long An</h3>
+                    <p>Rừng tràm Tân Lập & sông nước bình yên</p>
+                </div>
+            </a>
+
+            <!-- Vũng Tàu -->
+            <a href="vungtau.html" class="dest-card">
+                <img src="bienxanhbaisau.jpg" alt="Vũng Tàu">
+                <div class="dest-overlay">
+                    <h3>Vũng Tàu</h3>
+                    <p>Biển xanh, Bãi Sau & Tượng Chúa Kitô</p>
+                </div>
+            </a>
+
+            <!-- Bình Dương -->
+            <a href="binhduong.html" class="dest-card">
+                <img src="mietvuonlaithieu.jpg" alt="Bình Dương">
+                <div class="dest-overlay">
+                    <h3>Bình Dương</h3>
+                    <p>Miệt vườn Lái Thiêu, gốm cổ & Đại Nam</p>
+                </div>
+            </a>
+
+            <!-- Cần Thơ -->
+            <a href="cantho.html" class="dest-card">
+                <img src="chonoicairang.jpg" alt="Cần Thơ">
+                <div class="dest-overlay">
+                    <h3>Cần Thơ</h3>
+                    <p>Chợ nổi Cái Răng & Bến Ninh Kiều</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <section class="why-us">
+        <div class="why-us-header">
+            <p class="why-us-subtitle">Cam Kết Chất Lượng</p>
+            <h2 class="why-us-title">Tại Sao Chọn SaiGon River?</h2>
+        </div>
+
+        <div class="why-us-grid">
+            <div class="why-card">
+                <div class="why-icon">💰</div>
+                <h3>Giá Tốt Nhất</h3>
+                <p>Cam kết mức giá minh bạch, không phát sinh chi phí ẩn, nhiều ưu đãi hấp dẫn cho nhóm.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🗺️</div>
+                <h3>Lịch Trình Tối Ưu</h3>
+                <p>Thiết kế khoa học, đi trọn các điểm đến nổi bật nhất mà vẫn đảm bảo thời gian nghỉ ngơi.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🧭</div>
+                <h3>Hướng Dẫn Viên Tận Tâm</h3>
+                <p>Đội ngũ HDV bản địa am hiểu văn hóa, nhiệt tình, vui vẻ đồng hành suốt chuyến đi.</p>
+            </div>
+
+            <div class="why-card">
+                <div class="why-icon">🎧</div>
+                <h3>Hỗ Trợ 24/7</h3>
+                <p>Tư vấn đặt tour nhanh chóng, chăm sóc khách hàng trước, trong và sau hành trình.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- FOOTER -->
+    <footer class="footer">
+        <div class="footer-container">
+            <!-- Tên thương hiệu & Bản quyền -->
+            <div class="footer-brand">
+                <p class="logo">SAIGON<span>RIVER</span></p>
+                <p class="copyright">© 2026 SaiGonRiver.dophamanhhung. Bảo lưu mọi quyền.</p>
+            </div>
+
+            <!-- Liên kết nhanh -->
+            <div class="footer-links">
+                <a href="#tours">Danh sách tour</a>
+                <a href="#">Hướng dẫn đặt tour</a>
+                <a href="#">Chính sách</a>
+            </div>
+
+            <!-- Liên hệ -->
+            <div class="footer-contact">
+                <p>Hotline: <strong>1900 1234</strong></p>
+                <p>Email: contact@SaiGonRiver.vn</p>
+            </div>
+        </div>
+    </footer>
+    <!-- /FOOTER -->
+     <!-- LIÊN HỆ NHANH ICON TRÒN (ZALO - MESSENGER - SĐT) -->
+<div class="floating-contact-bar" aria-label="Liên hệ nhanh">
+  
+    
+    <!-- Zalo -->
+    <a href="https://zalo.me/0901234567" target="_blank" rel="noopener" class="contact-circle-btn zalo" title="Chat Zalo">
+      <span>Zalo</span>
+      <span class="contact-label">Chat Zalo</span>
+    </a>
+  
+    <!-- Messenger -->
+    <a href="https://m.me/saigonriver.tour" target="_blank" rel="noopener" class="contact-circle-btn messenger" title="Chat Messenger">
+      <i class="bi bi-messenger"></i>
+      <span class="contact-label">Messenger</span>
+    </a>
+  
+    <!-- Số điện thoại / Hotline -->
+    <a href="tel:19001234" class="contact-circle-btn phone" title="Gọi 1900 1234">
+      <i class="bi bi-telephone-fill"></i>
+      <span class="contact-label">Hotline: 1900 1234</span>
+    </a>
+  </div>
+</body>
+</html>
